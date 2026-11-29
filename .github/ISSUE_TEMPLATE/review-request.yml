@@ -1,5 +1,5 @@
-name: Request a regression report review
-description: Ask about comparing two JUnit test reports
+name: Request an assisted review
+description: Ask about a code-quality or test-regression review
 title: "[Review request] "
 labels: ["review-request"]
 body:
@@ -13,6 +13,7 @@ body:
     attributes:
       label: What should be reviewed?
       options:
+        - Source code quality
         - New failing tests
         - Removed or skipped tests
         - Report compatibility

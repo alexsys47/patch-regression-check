@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free, local validation of source files, ZIP archives and test reports.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Patch Regression Check</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/acorn.js"></script>
+  <script defer src="check.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrapper top-inner">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">✓</span> Patch Regression Check</a>
+      <nav aria-label="Project links">
+        <a href="https://github.com/alexsys47/patch-regression-check" data-copy="github">GitHub</a>
+        <a class="quiet-button" href="https://github.com/alexsys47/patch-regression-check" data-copy="star">Star on GitHub</a>
+        <button id="language" class="quiet-button" type="button" aria-label="Русский">RU</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrapper">
+    <section class="intro">
+      <h1 data-copy="heading">Check your code</h1>
+      <p data-copy="intro">Paste source code, choose a file or open a ZIP. See what needs attention right in your browser.</p>
+      <p class="privacy" data-copy="privacy">Free to use. No account. Files stay on your device.</p>
+    </section>
+
+    <section class="panel" aria-label="Validator">
+      <div class="tabs" role="group" aria-label="Check type">
+        <button id="source-mode" type="button" aria-pressed="true" data-copy="sourceMode">Code & ZIP</button>
+        <button id="reports-mode" type="button" aria-pressed="false" data-copy="reportsMode">Compare test reports</button>
+      </div>
+      <form id="source" class="panel-body">
+        <label for="code" data-copy="paste">Paste code</label>
+        <textarea id="code" spellcheck="false" placeholder="Paste code here…" data-placeholder="codeHint"></textarea>
+        <div class="input-grid">
+          <div>
+            <label for="filename" data-copy="filename">Name for pasted code</label>
+            <input id="filename" type="text" value="snippet.txt" maxlength="160" spellcheck="false">
+          </div>
+          <div>
+            <label for="files" data-copy="files">Source files or ZIP archives</label>
+            <input id="files" type="file" multiple>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary" data-copy="check">Check code</button>
+          <button type="button" id="example-source" class="quiet-button" data-copy="example">Try an example</button>
+        </div>
+      </form>
+      <form id="reports" class="panel-body" hidden>
+        <p class="muted" data-copy="reportHint">Use complete JUnit XML, Playwright, Jest/Vitest or pytest-json-report files from equivalent runs.</p>
+        <div class="input-grid">
+          <div>
+            <label for="baseline" data-copy="baseline">Baseline</label>
+            <input id="baseline" type="file" accept=".xml,.json" multiple required>
+          </div>
+          <div>
+            <label for="candidate" data-copy="candidate">Candidate</label>
+            <input id="candidate" type="file" accept=".xml,.json" multiple required>
+          </div>
+        </div>
+        <details>
+          <summary data-copy="thresholds">Slowdown thresholds</summary>
+          <div class="input-grid threshold-grid">
+            <label><span data-copy="percent">Percentage</span><input id="percent" type="number" min="0" max="100000" step="any" value="20" required></label>
+            <label><span data-copy="milliseconds">Milliseconds</span><input id="milliseconds" type="number" min="0" max="10000000" step="any" value="100" required></label>
+          </div>
+        </details>
+        <div class="actions">
+          <button type="submit" class="primary" data-copy="compare">Compare reports</button>
+          <button type="button" id="example-reports" class="quiet-button" data-copy="example">Try an example</button>
+        </div>
+      </form>
+    </section>
+
+    <p id="activity" role="status" aria-live="polite"></p>
+    <section id="results" class="panel" hidden aria-labelledby="result-title">
+      <div class="panel-body">
+        <div class="result-heading">
+          <h2 id="result-title" data-copy="result">Results</h2>
+          <div class="actions">
+            <button id="json-download" class="quiet-button" type="button">JSON</button>
+            <button id="csv-download" class="quiet-button" type="button">CSV</button>
+          </div>
+        </div>
+        <div id="summary" class="summary"></div>
+        <div id="result-controls" class="input-grid" hidden>
+          <div><label for="filter" data-copy="filter">Filter</label><select id="filter"></select></div>
+          <div><label for="search" data-copy="search">Search file or test</label><input id="search" type="search"></div>
+        </div>
+        <p id="result-count" class="muted"></p>
+        <div id="table-wrapper" class="table-scroll"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+      </div>
+    </section>
+    <footer>
+      <p data-copy="limits">Source checks cover structure and common issues. For behavior, compare reports from your test runner.</p>
+      <a href="https://github.com/alexsys47/patch-regression-check" data-copy="docs">Project documentation</a>
+    </footer>
+  </main>
+</body>
+</html>
