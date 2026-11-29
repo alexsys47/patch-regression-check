@@ -66,6 +66,7 @@ details summary { cursor: pointer; color: var(--green-dark); }
 #result-count { margin: 12px 0 4px; }
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: .93rem; }
+.result-help { margin-top: 16px; font-size: .9rem; }
 th { font-size: .83rem; color: var(--muted); }
 th, td { border-bottom: 1px solid var(--line); vertical-align: top; padding: 9px 9px; overflow-wrap: anywhere; max-width: 26rem; }
 td:nth-child(2) { font-family: ui-monospace, monospace; font-size: .87rem; }
