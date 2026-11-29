@@ -1,0 +1,27 @@
+name: Request a regression report review
+description: Ask about comparing two JUnit test reports
+title: "[Review request] "
+labels: ["review-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Describe the task with synthetic examples only.
+        A maintainer will confirm scope and any cost before work starts.
+  - type: dropdown
+    id: review_type
+    attributes:
+      label: What should be reviewed?
+      options:
+        - New failing tests
+        - Removed or skipped tests
+        - Report compatibility
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What result would help you?
+      description: Describe the expected comparison and omit private details.
+    validations:
+      required: true

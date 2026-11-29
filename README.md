@@ -21,3 +21,5 @@ The commands run locally with no dependencies beyond Python. The examples contai
 ## Report an issue
 
 For tool issues and suggestions, provide expected behavior and a minimal synthetic reproduction. Share confidential code and reports only through a private channel you control.
+
+To ask about reviewing a pair of JUnit reports, use the [review request form](https://github.com/alexsys47/patch-regression-check/issues/new?template=review-request.yml). Keep the request public-safe. A maintainer will confirm the scope and any cost before work starts.
