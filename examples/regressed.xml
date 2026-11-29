@@ -1,0 +1,13 @@
+<testsuites>
+  <testsuite name="checkout">
+    <testcase classname="checkout.Price" name="test_applies_discount">
+      <failure message="discount omitted" />
+    </testcase>
+    <testcase classname="checkout.Price" name="test_rounds_total">
+      <skipped message="rounding test disabled" />
+    </testcase>
+    <testcase classname="checkout.Price" name="test_old_currency">
+      <failure message="unsupported legacy currency" />
+    </testcase>
+  </testsuite>
+</testsuites>

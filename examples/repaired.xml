@@ -1,0 +1,7 @@
+<testsuite name="checkout">
+  <testcase classname="checkout.Price" name="test_applies_discount" />
+  <testcase classname="checkout.Price" name="test_rounds_total" />
+  <testcase classname="checkout.Price" name="test_rejects_negative_count" />
+  <testcase classname="checkout.Price" name="test_old_currency" />
+  <testcase classname="checkout.Price" name="test_new_currency" />
+</testsuite>

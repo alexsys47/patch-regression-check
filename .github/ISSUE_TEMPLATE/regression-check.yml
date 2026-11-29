@@ -1,0 +1,23 @@
+name: Regression check feedback
+description: Report a problem using synthetic JUnit data
+title: "[Regression check] "
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: synthetic_example
+    attributes:
+      label: Minimal synthetic example
+      description: Use invented names and data that can be shared publicly.
+    validations:
+      required: true
